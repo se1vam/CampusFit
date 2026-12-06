@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>CampusFit – Move 30 minutes, climb the college board</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;800&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet">
+<script>try{var t=localStorage.getItem("campusfit-theme");if(t==="dark"||t==="light")document.documentElement.setAttribute("data-theme",t)}catch(e){}</script>
+<style>
+:root{--bg:#f3f6f1;--surface:#fff;--ink:#12263a;--muted:#55677a;--line:#d5dde3;--lane:#1f5fbf;--signal:#ffc400;--ok:#14855a;--err:#b3261e;--onlane:#fff;
+--disp:"Barlow Condensed","Arial Narrow",Impact,sans-serif;--body:"Barlow",system-ui,-apple-system,"Segoe UI",sans-serif;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a27;--surface:#152536;--ink:#eaf0f5;--muted:#9fb1c2;--line:#27394c;--lane:#6aa3ff;--signal:#ffd23f;--ok:#4cd3a0;--err:#ff8a80;--onlane:#0e1a27}}
+:root{color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){color-scheme:dark}}
+:root[data-theme="dark"]{color-scheme:dark}
+:root[data-theme="dark"]{--bg:#0e1a27;--surface:#152536;--ink:#eaf0f5;--muted:#9fb1c2;--line:#27394c;--lane:#6aa3ff;--signal:#ffd23f;--ok:#4cd3a0;--err:#ff8a80;--onlane:#0e1a27}
+html{scroll-padding-top:70px;scroll-behavior:smooth}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--body)}
+h1,h2,h3{font-family:var(--disp);font-weight:800;line-height:1;margin:0;letter-spacing:.01em}
+h1{font-size:clamp(46px,8vw,92px)}
+h2{font-size:clamp(32px,4.5vw,46px);margin-bottom:6px}
+h3{font-size:24px}
+p{margin:0}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header.top{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+header.top .wrap{display:flex;align-items:center;gap:18px;height:58px}
+.brand{font:800 26px var(--disp);margin-right:auto;display:flex;align-items:center;gap:8px}
+.brand i{width:14px;height:14px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 3px var(--lane)}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;margin-left:16px;font-size:15px}
+nav a:hover{color:var(--lane)}
+nav a .ic{display:none}
+button,input,select{font:inherit;color:inherit}
+.btn{background:var(--ink);color:var(--bg);border:0;border-radius:6px;padding:12px 20px;font-weight:600;cursor:pointer}
+.btn:hover{background:var(--lane);color:var(--onlane)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line);padding:7px 14px;font-size:14px}
+:focus-visible{outline:3px solid var(--lane);outline-offset:2px}
+label{display:block;font-weight:600;font-size:15px;margin-bottom:5px}
+input,select{width:100%;padding:11px 12px;border:1px solid var(--line);border-radius:6px;background:var(--surface)}
+.hint{color:var(--muted);font-size:14px}
+.err{color:var(--err);font-weight:600;min-height:24px;margin-top:10px;font-size:15px}
+/* gate */
+.hero{background:repeating-linear-gradient(to bottom,transparent 0 63px,color-mix(in srgb,var(--lane) 22%,transparent) 63px 65px);padding:56px 0 64px}
+.hero .wrap{display:grid;grid-template-columns:1.25fr 1fr;gap:44px;align-items:center}
+.hero p.lead{font-size:20px;max-width:30em;margin-top:18px;color:var(--muted)}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:26px}
+.card .row{margin-bottom:16px}
+.flow{display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin:40px 0 0;padding:0;list-style:none;counter-reset:s}
+.flow li{counter-increment:s;padding:16px 16px 0 0;border-top:3px solid var(--lane);position:relative}
+.flow li::before{content:counter(s);position:absolute;top:-15px;left:0;width:27px;height:27px;border-radius:50%;background:var(--signal);color:#12263a;font:800 16px/27px var(--disp);text-align:center}
+.flow b{display:block;font-family:var(--disp);font-size:22px;margin-top:10px}
+.flow span{color:var(--muted);font-size:15px}
+/* app */
+#app{display:none}
+section.block{padding:52px 0 8px}
+section.block>.wrap>p.sub{color:var(--muted);margin-bottom:22px;max-width:40em}
+.grid2{display:grid;grid-template-columns:1fr 1.1fr;gap:24px;align-items:start}
+.fields{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.fields .full{grid-column:1/-1}
+.big{font:800 64px/1 var(--disp)}
+.stat{display:flex;gap:28px;flex-wrap:wrap;margin-bottom:22px}
+.stat small{display:block;color:var(--muted);font-size:14px}
+.empty{color:var(--muted);border:1px dashed var(--line);border-radius:8px;padding:22px}
+.macro{margin-top:14px}
+.macro .t{display:flex;justify-content:space-between;font-weight:600;font-size:15px}
+.track{height:12px;border-radius:6px;background:var(--bg);border:1px solid var(--line);margin-top:5px;overflow:hidden}
+.track b{display:block;height:100%;background:var(--lane);width:0;transition:width .7s cubic-bezier(.2,.7,.2,1)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips input{position:absolute;opacity:0;width:1px}
+.chips label{margin:0;padding:9px 16px;border:1px solid var(--line);border-radius:999px;cursor:pointer;background:var(--surface)}
+.chips input:checked+label{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chips input:focus-visible+label{outline:3px solid var(--lane);outline-offset:2px}
+.msg{margin-top:16px;padding:16px;border-radius:8px;background:var(--bg);border-left:5px solid var(--lane);display:none}
+.msg.win{border-color:var(--ok)}
+.msg strong{display:block;font-family:var(--disp);font-size:24px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:22px}
+.tiles div{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:14px 16px}
+.tiles b{font:800 38px/1 var(--disp);display:block}
+.tiles span{color:var(--muted);font-size:14px}
+.lanes{list-style:none;margin:0;padding:0}
+.lanes li{display:grid;grid-template-columns:34px 130px 1fr 60px;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.lanes .rk{font:800 24px var(--disp);color:var(--muted)}
+.lanes .nm{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lanes .bar{height:14px;border-radius:7px;background:color-mix(in srgb,var(--lane) 25%,transparent);position:relative}
+.lanes .bar b{position:absolute;left:0;top:0;bottom:0;border-radius:7px;background:var(--lane);transition:width .8s cubic-bezier(.2,.7,.2,1)}
+.lanes .bar b::after{content:"";position:absolute;right:-3px;top:-3px;width:20px;height:20px;border-radius:50%;background:var(--signal);border:3px solid var(--surface)}
+.lanes .pt{text-align:right;font-weight:600}
+.lanes li.me .nm{color:var(--lane)}
+.lanes li.me .bar b{background:var(--ok)}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line)}
+th{color:var(--muted);font-weight:600}
+.scroll{overflow-x:auto}
+footer{margin-top:64px;border-top:1px solid var(--line);padding:26px 0 40px;color:var(--muted);font-size:14px;text-align:center}
+
+.page{display:none}.page.on{display:block}
+nav a.cur{color:var(--lane);border-bottom:3px solid var(--signal)}
+.pill{display:inline-block;padding:3px 12px;border-radius:999px;background:var(--signal);color:#12263a;font-weight:600;font-size:14px}
+.g-dash{grid-template-columns:1.1fr 1fr}
+.g-even{grid-template-columns:1fr 1fr}
+.tiles4{grid-template-columns:repeat(4,1fr)}
+.ic{width:1em;height:1em;flex:none;stroke:currentColor;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;color:var(--lane);vertical-align:-.13em;margin-right:.4em}
+.goals{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.goals input{position:absolute;opacity:0;width:1px}
+.goals label{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;margin:0;padding:16px 10px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);cursor:pointer}
+.goals label .ic{width:30px;height:30px;margin:0 0 4px}
+.goals label span{display:flex;flex-direction:column;gap:3px}
+.goals label small{font-weight:400;font-size:13px;color:var(--muted)}
+.goals input:checked+label{border-color:var(--lane);background:color-mix(in srgb,var(--lane) 10%,var(--surface));box-shadow:0 0 0 1px var(--lane)}
+.goals input:focus-visible+label{outline:3px solid var(--lane);outline-offset:2px}
+@media (max-width:520px){.goals{grid-template-columns:1fr}.goals label{flex-direction:row;text-align:left;gap:12px}.goals label .ic{margin:0}}
+.bmirow{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bmirow .pill{font-size:20px;padding:6px 20px;font-weight:700}
+.pill.good{background:var(--ok);color:var(--onlane)}
+.pill.bad{background:var(--err);color:var(--onlane)}
+.cols3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.wk{display:flex;align-items:flex-end;gap:10px;height:170px;margin-top:10px}
+.wk div{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;height:100%;font-size:13px;color:var(--muted)}
+.wk i{display:block;width:100%;background:var(--lane);border-radius:5px 5px 0 0;min-height:3px;transition:height .7s}
+.wk b{font-size:13px;color:var(--ink)}
+.ach{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:12px}
+.ach div{border:1px solid var(--line);border-radius:8px;padding:12px;background:var(--surface);opacity:.5}
+.ach div.on{opacity:1;border-color:var(--ok)}
+.ach b{display:block;font-family:var(--disp);font-size:20px}
+.ach span{font-size:14px;color:var(--muted)}
+.wbtn{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.wdev{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 4px}
+.wdev b{font-family:var(--disp);font-size:24px}
+.wlive{margin-top:14px;padding:14px 16px;border:1px solid var(--line);border-radius:8px;background:var(--bg)}
+.wlive .big{font-size:52px;display:inline-block}
+.wlive .big+span{color:var(--muted);font-weight:600;margin-left:6px}
+.wlive .dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--err);margin-right:8px;vertical-align:middle;animation:beat 1s infinite}
+@keyframes beat{0%,100%{opacity:1}50%{opacity:.25}}
+.tip{border-left:5px solid var(--signal);padding:4px 0 4px 14px;margin-top:16px}
+@media (max-width:820px){.cols3{grid-template-columns:1fr}}
+@media (max-width:820px){.hero .wrap,.grid2{grid-template-columns:1fr}.flow{grid-template-columns:1fr 1fr;row-gap:30px}.lanes li{grid-template-columns:28px 90px 1fr 48px}.tiles{grid-template-columns:1fr 1fr 1fr}.tiles b{font-size:30px}}
+#theme{display:inline-flex;align-items:center;justify-content:center;padding:7px 10px}
+#theme .ic{width:20px;height:20px;margin:0;color:var(--ink)}
+#theme:hover .ic{color:var(--lane)}
+@media (max-width:820px){
+#nav:not([hidden]){display:flex;position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--bg);border-top:1px solid var(--line);padding:0 4px env(safe-area-inset-bottom,0px)}
+.g-dash,.g-even{grid-template-columns:1fr}.tiles4{grid-template-columns:1fr 1fr}
+#nav a{flex:1;min-width:0;margin:0;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;line-height:1.15;text-align:center;border-bottom:0;box-shadow:inset 0 3px 0 transparent}
+#nav a span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#nav a .ic{display:block;width:23px;height:23px;margin:0;color:inherit}
+#nav a.cur{border-bottom:0;box-shadow:inset 0 3px 0 var(--signal)}
+body:has(#nav:not([hidden])){padding-bottom:calc(66px + env(safe-area-inset-bottom,0px))}
+}
+@media (max-width:360px){#nav a{font-size:10px}}
+@media (max-width:480px){header.top .wrap{gap:8px;padding:0 12px}.brand{font-size:20px;gap:6px}.brand i{width:12px;height:12px}#theme{padding:7px 8px}#out{padding:7px 9px;font-size:13px;white-space:nowrap}}
+.chk{display:flex;align-items:center;gap:10px;font-weight:500;cursor:pointer;margin:0}
+.chk input{width:auto;margin:0}
+.vnote{display:flex;gap:8px;align-items:flex-start;margin-bottom:18px}
+.vnote .ic{width:18px;height:18px;margin-top:1px}
+.chips label .ic{margin-right:6px}
+.chips input:checked+label .ic{color:var(--bg)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+<symbol id="i-up" viewBox="0 0 24 24"><path d="M3 17l6-6 4 4 8-8"/><path d="M15 7h6v6"/></symbol>
+<symbol id="i-down" viewBox="0 0 24 24"><path d="M3 7l6 6 4-4 8 8"/><path d="M15 17h6v-6"/></symbol>
+<symbol id="i-scale" viewBox="0 0 24 24"><path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0L5 7zM19 7l-3 7a3 3 0 0 0 6 0l-3-7z"/></symbol>
+<symbol id="i-drop" viewBox="0 0 24 24"><path d="M12 2.7s6.5 6.6 6.5 11.3a6.5 6.5 0 0 1-13 0C5.5 9.3 12 2.7 12 2.7z"/></symbol>
+<symbol id="i-flame" viewBox="0 0 24 24"><path d="M8.5 14.5A2.5 2.5 0 0 0 11 12c0-1.4-.5-2-1-3-1.1-2.1-.2-4 2-6 .5 2.5 2 4.9 4 6.5 2 1.7 3 3.5 3 5.5a7 7 0 1 1-14 0c0-1.2.4-2.3 1-3 0 1.4 1 2.5 2.5 2.5z"/></symbol>
+<symbol id="i-bulb" viewBox="0 0 24 24"><path d="M9 18h6M10 21.5h4"/><path d="M12 2.5a6.5 6.5 0 0 0-4 11.6c.7.6 1 1.4 1 2.4V17h6v-.5c0-1 .3-1.8 1-2.4A6.5 6.5 0 0 0 12 2.5z"/></symbol>
+<symbol id="i-watch" viewBox="0 0 24 24"><rect x="6.5" y="6.5" width="11" height="11" rx="3"/><path d="M9 6.5L9.6 3h4.8l.6 3.5M9 17.5l.6 3.5h4.8l.6-3.5"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
+<symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.5"/><path d="M11 18.5h2"/></symbol>
+<symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 4.5-3.2 7.8-8 9-4.8-1.2-8-4.5-8-9V6l8-3z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></symbol>
+<symbol id="i-home" viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h5v-6h4v6h5V10"/></symbol>
+<symbol id="i-plus" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 8v8M8 12h8"/></symbol>
+<symbol id="i-chart" viewBox="0 0 24 24"><path d="M4 20v-9M10 20V5M16 20v-6M2 20h20"/></symbol>
+<symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0V4z"/><path d="M8 6H4v2a3 3 0 0 0 4 3M16 6h4v2a3 3 0 0 1-4 3M12 13v4M10 17h4M8 20h8"/></symbol>
+<symbol id="i-user" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 3.5-6 8-6s8 2 8 6"/></symbol>
+</defs></svg>
+<header class="top"><div class="wrap">
+  <div class="brand"><i></i>CampusFit</div>
+  <nav id="nav" hidden aria-label="Main"><a href="#dashboard"><svg class="ic" aria-hidden="true"><use href="#i-home"/></svg><span>Dashboard</span></a><a href="#log"><svg class="ic" aria-hidden="true"><use href="#i-plus"/></svg><span>Log activity</span></a><a href="#progress"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg><span>Progress</span></a><a href="#board"><svg class="ic" aria-hidden="true"><use href="#i-trophy"/></svg><span>Leaderboard</span></a><a href="#profile"><svg class="ic" aria-hidden="true"><use href="#i-user"/></svg><span>Profile</span></a></nav>
+  <button class="btn ghost" id="theme" type="button" aria-label="Switch to dark theme" title="Switch to dark theme"></button>
+  <button class="btn ghost" id="out" hidden type="button">Log out</button>
+</div></header>
+
+<main>
+<div id="gate">
+<section class="hero"><div class="wrap">
+  <div>
+    <h1>Move 30 minutes.<br>Climb your college board.</h1>
+    <p class="lead">CampusFit gives every student a daily calorie and nutrition target, turns each workout into points, and ranks your campus on a shared leaderboard.</p>
+  </div>
+  <form class="card" id="loginForm" novalidate>
+    <h3 style="margin-bottom:16px">Student login</h3>
+    <div class="row"><label for="u">Username</label><input id="u" autocomplete="username" required></div>
+    <div class="row"><label for="p">Password</label><input id="p" type="password" autocomplete="current-password" required></div>
+    <button class="btn" type="submit" style="width:100%">Log in</button>
+    <div class="err" id="loginErr" role="alert"></div>
+    <p class="hint">Demo account: username <b>admin</b>, password <b>123456</b></p>
+  </form>
+</div></section>
+<div class="wrap"><ol class="flow">
+  <li><b>Log in</b><span>Secure student access.</span></li>
+  <li><b>Get your plan</b><span>Calories, macros, BMI and daily water goal.</span></li>
+  <li><b>Log activity</b><span>Your phone or watch records each session. Every verified minute is 2 points.</span></li>
+  <li><b>Earn and rank</b><span>Badges, streaks and a campus leaderboard.</span></li>
+</ol></div>
+</div>
+
+<div id="app">
+<div class="page" id="pg-profile"><section class="block"><div class="wrap">
+  <h2>Set up your profile</h2>
+  <p class="sub">Enter your details and we will open your personal dashboard.</p>
+  <form class="card fields" id="planForm" novalidate style="max-width:640px">
+    <div class="full"><label for="nm">Name</label><input id="nm" required></div>
+    <div><label for="ht">Height (cm)</label><input id="ht" type="number" min="100" max="250" inputmode="numeric"></div>
+    <div><label for="wt">Weight (kg)</label><input id="wt" type="number" min="25" max="250" inputmode="numeric"></div>
+    <div><label for="ag">Age (years)</label><input id="ag" type="number" min="10" max="90" inputmode="numeric"></div>
+    <div><label for="gd">Gender</label><select id="gd"><option value="1">Male</option><option value="2">Female</option></select></div>
+    <div class="full"><label id="glLbl">Your goal</label>
+      <div class="goals" role="radiogroup" aria-labelledby="glLbl">
+        <input type="radio" name="goal" id="g1" value="1" checked><label for="g1"><svg class="ic" aria-hidden="true"><use href="#i-up"/></svg><span><b>Gain weight</b><small>+500 kcal a day</small></span></label>
+        <input type="radio" name="goal" id="g3" value="3"><label for="g3"><svg class="ic" aria-hidden="true"><use href="#i-scale"/></svg><span><b>Maintain weight</b><small>Stay at your current weight</small></span></label>
+        <input type="radio" name="goal" id="g2" value="2"><label for="g2"><svg class="ic" aria-hidden="true"><use href="#i-down"/></svg><span><b>Lose weight</b><small>−200 kcal a day</small></span></label>
+      </div></div>
+    <div class="full"><button class="btn" type="submit">Save and open dashboard</button><div class="err" id="planErr" role="alert"></div></div>
+  </form>
+</div></section></div>
+
+<div class="page" id="pg-dashboard"><section class="block"><div class="wrap">
+  <h2 id="hello">Dashboard</h2>
+  <p class="sub" id="today"></p>
+  <div class="grid2 g-dash">
+    <div class="card" id="planOut"></div>
+    <div class="card" id="bmiOut"></div>
+  </div>
+  <div class="cols3" style="margin-top:24px">
+    <div class="card"><h3><svg class="ic" aria-hidden="true"><use href="#i-drop"/></svg>Water today</h3><p class="hint" id="wTxt"></p><div class="track" style="height:16px;margin-top:12px"><b id="wBar"></b></div>
+      <div class="wbtn"><button class="btn ghost" data-w="250" type="button">+250 ml</button><button class="btn ghost" data-w="500" type="button">+500 ml</button><button class="btn ghost" id="wRst" type="button">Reset</button></div></div>
+    <div class="card"><h3><svg class="ic" aria-hidden="true"><use href="#i-flame"/></svg>Calories today</h3><div id="balOut"></div></div>
+    <div class="card"><h3><svg class="ic" aria-hidden="true"><use href="#i-bulb"/></svg>Today’s suggestion</h3><div id="tipOut"></div></div>
+  </div>
+</div></section></div>
+
+<div class="page" id="pg-log"><section class="block"><div class="wrap">
+  <h2>Log today’s activity</h2>
+  <p class="sub">Start a session and your phone or smartwatch records it live. Sessions of 30 minutes or more earn the Daily Fitness Badge.</p>
+  <div class="grid2">
+  <div class="card" id="recCard">
+    <p class="hint vnote"><svg class="ic" aria-hidden="true"><use href="#i-shield"/></svg><span>Sessions are recorded live by your phone or watch. Manual entry is switched off, so every minute is verified.</span></p>
+    <div id="recSetup">
+      <label id="actLbl">Activity</label>
+      <div class="chips" role="radiogroup" aria-labelledby="actLbl" id="chips"></div>
+      <div id="otherRow" style="margin-top:14px" hidden><label for="oth">Your activity</label><input id="oth" maxlength="40" autocomplete="off" placeholder="e.g. Cycling, Badminton, Swimming"></div>
+      <label id="srcLbl" style="margin-top:18px">Track with</label>
+      <div class="chips" role="radiogroup" aria-labelledby="srcLbl">
+        <input type="radio" name="src" id="s1" value="phone" checked><label for="s1"><svg class="ic" aria-hidden="true"><use href="#i-phone"/></svg>Phone sensors</label>
+        <input type="radio" name="src" id="s2" value="watch"><label for="s2"><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg>Smartwatch</label>
+      </div>
+      <div id="indoorRow" style="margin-top:14px"><label class="chk" for="indoor"><input type="checkbox" id="indoor">I am indoors or on a treadmill (no GPS)</label></div>
+      <p class="hint" id="srcHint" style="margin-top:12px"></p>
+      <button class="btn" id="recStart" type="button" style="margin-top:16px">Start session</button>
+    </div>
+    <div id="recLive" hidden>
+      <p class="hint" id="recWhat"></p>
+      <div class="wlive"><span class="dot" aria-hidden="true"></span><span class="big" id="rTime">0:00</span><p class="hint" id="rEv" style="margin-top:6px" aria-live="off"></p></div>
+      <p class="hint" style="margin-top:12px">Keep this screen open until you finish. Closing or switching away can stop the sensors.</p>
+      <div class="wbtn"><button class="btn" id="recStop" type="button">Stop and save</button><button class="btn ghost" id="recCancel" type="button">Discard</button></div>
+    </div>
+    <div class="err" id="logErr" role="alert"></div>
+    <div class="msg" id="logMsg" aria-live="polite"></div>
+  </div>
+  <div class="card" id="watchCard"></div>
+  </div>
+</div></section></div>
+
+<div class="page" id="pg-progress"><section class="block"><div class="wrap">
+  <h2>Your progress</h2>
+  <p class="sub">Points, streaks, weekly minutes and the achievements you have unlocked.</p>
+  <div class="tiles tiles4"><div><b id="tPts">0</b><span>Total points</span></div><div><b id="tBdg">0</b><span>Badges</span></div><div><b id="tStk">0</b><span>Day streak</span></div><div><b id="tKcal">0</b><span>kcal burned</span></div></div>
+  <div class="grid2 g-even">
+    <div class="card"><h3>Minutes in the last 7 days</h3><div class="wk" id="wk"></div></div>
+    <div class="card"><h3 style="margin-bottom:8px">Recent activity</h3><div class="scroll" id="hist"></div></div>
+  </div>
+  <h3 style="margin:28px 0 12px">Achievements</h3><div class="ach" id="ach"></div>
+  <p style="margin-top:28px"><button class="btn ghost" id="wipe" type="button">Clear my saved data</button> <span class="hint" id="wipeMsg"></span></p>
+</div></section></div>
+
+<div class="page" id="pg-board"><section class="block"><div class="wrap">
+  <h2>Leaderboard</h2>
+  <p class="sub">Only verified sessions of 30+ minutes count.</p>
+  <div class="card" style="max-width:720px"><ol class="lanes" id="lanes"></ol></div>
+</div></section></div>
+</div>
+</main>
+<footer><div class="wrap">CampusFit is a website that boost fitness activity and help people stay fit.</div></footer>
+
+<script>
+(function(){
+var $=function(s){return document.querySelector(s)};
+var ACTS=["Walking","Running","Yoga","Sport","Gym","Other"],MET={Walking:3.5,Running:9,Yoga:3,Sport:7,Gym:5};
+var SEED=[["Nisanth K",640],["Nogesh R",560],["Narayanan S P",470],["Niranjan G",390],["Prabhagaran H",310]];
+var PAGES=["profile","dashboard","log","progress","board"];
+var S={user:null,plan:null,log:[],water:{d:"",ml:0},watch:null};
+function load(){try{var r=localStorage.getItem("campusfit");if(r){var o=JSON.parse(r);S.plan=o.plan||null;S.log=o.log||[];S.user=o.user||null;S.water=o.water||S.water;S.watch=o.watch||null}}catch(e){}}
+function save(){try{localStorage.setItem("campusfit",JSON.stringify(S))}catch(e){}}
+/* Forms are driven by button click + Enter key instead of the browser's native submit,
+   so they also work inside previews/iframes that block form submission. */
+function wire(form,fn){
+  var btn=form.querySelector("button.btn"),go=function(){fn({preventDefault:function(){}})};
+  btn.type="button";btn.addEventListener("click",go);
+  form.addEventListener("keydown",function(e){if(e.key==="Enter"&&e.target.tagName==="INPUT"&&e.target.type!=="radio"){e.preventDefault();go()}});
+  form.addEventListener("submit",function(e){e.preventDefault()});
+}
+function esc(t){return String(t).replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function day(d){return d.toISOString().slice(0,10)}
+function kcal(l){
+  var pl=S.plan;
+  if(l.hr&&pl){ /* heart-rate based estimate (Keytel et al.), kJ/min -> kcal/min */
+    var e=pl.g===1?(-55.0969+0.6309*l.hr+0.1988*pl.w+0.2017*pl.a):(-20.4022+0.4472*l.hr-0.1263*pl.w+0.074*pl.a),k=e/4.184*l.m;
+    if(k>0)return Math.round(k)}
+  return Math.round((MET[l.a]||4)*(pl?pl.w:60)*l.m/60)}
+/* tidy a typed activity name: "  table   TENNIS " -> "Table tennis"; known names map to their usual label */
+function cleanAct(t){
+  t=t.replace(/\s+/g," ").trim().toLowerCase();
+  t=t.charAt(0).toUpperCase()+t.slice(1);
+  return t}
+
+$("#chips").innerHTML=ACTS.map(function(a,i){return '<input type="radio" name="act" id="a'+i+'" value="'+a+'"'+(i===0?" checked":"")+'><label for="a'+i+'">'+a+'</label>'}).join("");
+$("#recCard").addEventListener("change",function(){updSetup()});updSetup();
+
+/* login */
+wire($("#loginForm"),function(e){
+  e.preventDefault();
+  if($("#u").value.trim()==="admin"&&$("#p").value==="123456"){S.user="admin";save();location.hash=S.plan?"dashboard":"profile";route()}
+  else{$("#loginErr").textContent="Access denied. Check your username and password and try again.";$("#p").value="";$("#p").focus()}
+});
+$("#out").addEventListener("click",function(){cancelRec();bleStop();S.user=null;save();location.hash="";route()});
+
+/* routing: each hash is its own page */
+function route(){
+  var on=!!S.user;
+  $("#gate").style.display=on?"none":"block";
+  $("#app").style.display=on?"block":"none";
+  $("#nav").hidden=!on;$("#out").hidden=!on;
+  if(!on){window.scrollTo(0,0);return}
+  var h=location.hash.slice(1);
+  if(PAGES.indexOf(h)<0)h=S.plan?"dashboard":"profile";
+  if(!S.plan&&h!=="profile")h="profile";
+  document.querySelectorAll(".page").forEach(function(p){p.classList.toggle("on",p.id==="pg-"+h)});
+  document.querySelectorAll("#nav a").forEach(function(a){a.classList.toggle("cur",a.getAttribute("href")==="#"+h)});
+  if(h==="profile")fillForm();
+  if(h==="log")renderWatch();
+  if(h==="dashboard")renderDash();
+  if(h==="progress")renderProgress();
+  if(h==="board")renderBoard();
+  window.scrollTo(0,0);
+}
+window.addEventListener("hashchange",route);
+/* in-page links: switch pages with script so they also work inside previews/iframes */
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest('a[href^="#"]'),h=a&&a.getAttribute("href").slice(1);
+  if(!a||PAGES.indexOf(h)<0)return;
+  e.preventDefault();
+  if(location.hash==="#"+h)route();else location.hash=h;
+});
+
+/* profile -> redirects to dashboard page */
+function fillForm(){if(!S.plan)return;var p=S.plan;$("#nm").value=p.name;$("#ht").value=p.h;$("#wt").value=p.w;$("#ag").value=p.a;$("#gd").value=p.g;var gr=document.querySelector('input[name="goal"][value="'+p.goal+'"]');if(gr)gr.checked=true}
+wire($("#planForm"),function(e){
+  e.preventDefault();
+  var name=$("#nm").value.trim(),h=+$("#ht").value,w=+$("#wt").value,a=+$("#ag").value;
+  if(!name||!(h>=100&&h<=250)||!(w>=25&&w<=250)||!(a>=10&&a<=90)){$("#planErr").textContent="Enter your name, a height of 100–250 cm, a weight of 25–250 kg and an age of 10–90 years.";return}
+  $("#planErr").textContent="";
+  S.plan={name:name,h:h,w:w,a:a,g:+$("#gd").value,goal:+document.querySelector('input[name="goal"]:checked').value};save();
+  location.hash="dashboard";
+});
+
+/* theme: follows the device setting until the student picks one, then remembers the choice */
+var mq=window.matchMedia?matchMedia("(prefers-color-scheme: dark)"):null;
+function effTheme(){var t=document.documentElement.getAttribute("data-theme");return t||(mq&&mq.matches?"dark":"light")}
+function paintTheme(){
+  var d=effTheme()==="dark",b=$("#theme"),l=d?"Switch to light theme":"Switch to dark theme";
+  b.innerHTML='<svg class="ic" aria-hidden="true"><use href="#i-'+(d?"sun":"moon")+'"/></svg>';
+  b.setAttribute("aria-label",l);b.title=l}
+$("#theme").addEventListener("click",function(){
+  var t=effTheme()==="dark"?"light":"dark";
+  document.documentElement.setAttribute("data-theme",t);
+  try{localStorage.setItem("campusfit-theme",t)}catch(e){}
+  paintTheme()});
+if(mq){var tf=function(){if(!document.documentElement.getAttribute("data-theme"))paintTheme()};if(mq.addEventListener)mq.addEventListener("change",tf);else if(mq.addListener)mq.addListener(tf)}
+paintTheme();
+
+/* dashboard */
+function todayWater(){var t=day(new Date());if(S.water.d!==t){S.water={d:t,ml:0};}return S.water}
+function renderDash(){
+  var p=S.plan,t=day(new Date());
+  $("#hello").textContent="Welcome, "+p.name;
+  $("#today").textContent=new Date().toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"});
+  var base=10*p.w+6.25*p.h-5*p.a+(p.g===1?5:-161),target=p.goal===1?base+500:p.goal===3?base:base-200;
+  var m=[["Protein",1.2*p.w,2.2*p.w],["Carbohydrates",6*p.w,8*p.w],["Fats",0.8*p.w,1.5*p.w]];
+  $("#planOut").innerHTML=(p.goal===3?'<div class="stat"><div><small>Daily target to maintain your weight</small><div class="big" style="color:var(--lane)">'+Math.round(base)+'</div><small>kcal a day</small></div></div>':'<div class="stat"><div><small>Maintenance</small><div class="big">'+Math.round(base)+'</div><small>kcal a day</small></div><div><small>Target for '+(p.goal===1?"weight gain":"weight loss")+'</small><div class="big" style="color:var(--lane)">'+Math.round(target)+'</div><small>kcal a day</small></div></div>')+
+   m.map(function(x){return '<div class="macro"><div class="t"><span>'+x[0]+'</span><span>'+Math.round(x[1])+' g</span></div><div class="track"><b data-w="'+Math.min(100,Math.round(x[1]/x[2]*100))+'"></b></div></div>'}).join("");
+  var bmi=p.w/Math.pow(p.h/100,2),cat=bmi<18.5?"Underweight":bmi<25?"Healthy range":bmi<30?"Overweight":"Obese",tone=(bmi<18.5||bmi>=30)?"bad":bmi<25?"good":"";
+  var lo=18.5*Math.pow(p.h/100,2),hi=24.9*Math.pow(p.h/100,2),pos=Math.max(0,Math.min(100,(bmi-15)/(35-15)*100));
+  $("#bmiOut").innerHTML='<small class="hint">Body mass index</small><div class="bmirow"><div class="big">'+bmi.toFixed(1)+'</div><span class="pill '+tone+'">'+cat+'</span></div>'+
+   '<div class="track" style="margin-top:18px;position:relative;overflow:visible"><b data-w="'+Math.round(pos)+'"></b></div><p class="hint" style="margin-top:12px">Healthy weight for your height: '+lo.toFixed(0)+'–'+hi.toFixed(0)+' kg.</p>';
+  var w=todayWater(),goal=Math.round(p.w*35/50)*50;
+  function wr(){var pc=Math.min(100,Math.round(w.ml/goal*100));$("#wTxt").textContent=w.ml+" of "+goal+" ml";$("#wBar").dataset.w=pc;$("#wBar").style.width=pc+"%"}
+  wr();
+  document.querySelectorAll("[data-w].btn").forEach(function(b){b.onclick=function(){w=todayWater();w.ml+=+b.dataset.w;save();wr()}});
+  $("#wRst").onclick=function(){w=todayWater();w.ml=0;save();wr()};
+  var burned=0,mins=0;GL().forEach(function(l){if(l.d===t){burned+=kcal(l);mins+=l.m}});
+  $("#balOut").innerHTML='<div class="big">'+burned+'</div><p class="hint">kcal burned from '+mins+' min of activity today. Eat about '+Math.round(target)+' kcal, plus a little more on active days.</p>';
+  var tips=p.goal===1?["Add a gym session with squats and presses, then eat protein within 2 hours.","Have a calorie-dense snack such as peanut butter on toast or a banana shake.","Strength work builds weight that lasts. Aim for 3 gym days this week."]:p.goal===3?["Match your portions to your daily target and keep meals balanced with protein and vegetables.","A 30-minute walk or light jog most days keeps your weight steady and your energy up.","Weigh yourself once a week at the same time of day and adjust your meals if you drift."]:["A brisk 30-minute walk is a good start and earns your badge.","Swap one sugary drink for water today and take the stairs.","Try a 30-minute run or sport game to burn extra calories."];
+  $("#tipOut").innerHTML='<p>'+tips[new Date().getDate()%3]+'</p><div class="tip hint">Aim for at least 30 minutes of movement today.</div>';
+  requestAnimationFrame(function(){requestAnimationFrame(function(){document.querySelectorAll(".track b[data-w]").forEach(function(b){b.style.width=b.dataset.w+"%"})})});
+}
+
+/* ---------- verified session recorder ----------
+   There is no manual entry. A session counts only when the phone's sensors or a connected
+   smartwatch record it live and the evidence passes sanity checks. Saved sessions are signed,
+   so edited entries are ignored. (A browser-only app cannot stop a determined cheater; real
+   protection needs a server that checks the data.) */
+function h53(t){var a=0xdeadbeef,b=0x41c6ce57,i,c;for(i=0;i<t.length;i++){c=t.charCodeAt(i);a=Math.imul(a^c,2654435761);b=Math.imul(b^c,1597334677)}a=Math.imul(a^(a>>>16),2246822507)^Math.imul(b^(b>>>13),3266489909);b=Math.imul(b^(b>>>16),2246822507)^Math.imul(a^(a>>>13),3266489909);return(4294967296*(2097151&b)+(a>>>0)).toString(36)}
+function sign(l){return h53([l.a,l.m,l.p,l.d,l.src,l.t0,l.hr||0,l.dist||0,l.steps||0,l.e||0,S.user||"","cf1"].join("|"))}
+function good(l){return !!l&&l.v===1&&l.sig===sign(l)}
+function GL(){return S.log.filter(good)}
+
+var rec=null,MINHR={Walking:75,Running:100,Sport:90,Gym:85,Yoga:50,Other:75};
+function hav(a,b,c,d){var r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,q=Math.sin(x/2)*Math.sin(x/2)+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)*Math.sin(y/2);return 12742000*Math.asin(Math.sqrt(q))}
+function pickedAct(){
+  var a=document.querySelector('input[name="act"]:checked').value;
+  if(a!=="Other")return a;
+  a=cleanAct($("#oth").value);
+  ACTS.forEach(function(x){if(x!=="Other"&&x.toLowerCase()===a.toLowerCase())a=x});
+  return a}
+function pickedSrc(){return document.querySelector('input[name="src"]:checked').value}
+function updSetup(){
+  var a=document.querySelector('input[name="act"]:checked').value,sr=pickedSrc(),walk=a==="Walking"||a==="Running";
+  $("#otherRow").hidden=a!=="Other";
+  $("#indoorRow").hidden=!(sr==="phone"&&walk);
+  $("#srcHint").textContent=sr==="watch"?"Uses live heart rate from the watch you connect on the right.":
+    (walk&&!$("#indoor").checked?"Uses GPS and your phone's motion sensors. Allow location and carry the phone while you move.":"Uses your phone's motion sensors. Keep the phone on you while you exercise.")}
+function showSetup(){$("#recSetup").hidden=false;$("#recLive").hidden=true}
+
+function startRec(){
+  var er=$("#logErr");$("#logMsg").style.display="none";er.textContent="";
+  if(rec)return;
+  var name=pickedAct(),src=pickedSrc(),walk=name==="Walking"||name==="Running";
+  if(!name){er.textContent="Type the name of your activity, for example Cycling.";$("#oth").focus();return}
+  var r={name:name,src:src,on:false,t0:0,tm:null,wl:null,geo:null,gps:false,fix:0,dist:0,anchor:null,steps:0,g:null,lt:0,up:false,ls:0,cs:-1,ss:0,sn:0,acts:{},thr:name==="Yoga"?0.15:0.5,n:0,sum:0,bad:0,vals:{},hrb:{},last:0};
+  if(src==="watch"){
+    if(!S.watch){er.textContent="Add your watch on the right first.";return}
+    if(!ble.on){er.textContent="Connect your watch first (Connect watch on the right), then start the session.";return}
+    begin(r);return}
+  if(!(window.DeviceMotionEvent&&window.isSecureContext)){er.textContent="This browser cannot read motion sensors here. Open the site in Chrome or Safari over https on your phone, or use a smartwatch.";return}
+  r.gps=walk&&!$("#indoor").checked;
+  if(r.gps&&!navigator.geolocation){er.textContent="This browser has no GPS access. Tick the indoors option, or use a smartwatch.";return}
+  var ask=typeof DeviceMotionEvent.requestPermission==="function"?DeviceMotionEvent.requestPermission():"granted";
+  Promise.resolve(ask).then(function(x){
+    if(x!=="granted")throw new Error("Motion access was blocked. Allow it in your browser settings and try again.");
+    begin(r)
+  }).catch(function(e){er.textContent=e&&e.message?e.message:"Could not start the phone sensors."});
+}
+function begin(r){
+  rec=r;r.on=true;r.t0=Date.now();
+  if(r.src==="phone"){
+    window.addEventListener("devicemotion",onMotion);
+    if(r.gps)r.geo=navigator.geolocation.watchPosition(onPos,onGeoErr,{enableHighAccuracy:true,maximumAge:0,timeout:30000});
+  }
+  if(navigator.wakeLock)navigator.wakeLock.request("screen").then(function(w){r.wl=w}).catch(function(){});
+  r.tm=setInterval(tickRec,1000);
+  $("#recSetup").hidden=true;$("#recLive").hidden=false;
+  $("#recWhat").textContent=r.name+" · "+(r.src==="watch"?"Smartwatch":"Phone sensors");
+  tickRec();
+}
+function tickRec(){
+  var r=rec;if(!r)return;
+  var el=Date.now()-r.t0;
+  if(el>=14400000){finishRec();return}
+  $("#rTime").textContent=fmtT(el);
+  var t;
+  if(r.src==="watch")t=r.last?"Heart rate "+r.last+" bpm"+(r.n?" · average "+Math.round(r.sum/r.n):""):"Waiting for heart-rate readings…";
+  else{t="Steps "+r.steps;if(r.gps)t="Distance "+(r.dist/1000).toFixed(2)+" km · "+t+(r.fix<2?" · waiting for GPS…":"")}
+  $("#rEv").textContent=t}
+function closeSec(r){if(r.sn&&Math.sqrt(r.ss/r.sn)>=r.thr)r.acts[r.cs]=1;r.ss=0;r.sn=0}
+function onMotion(e){
+  var r=rec,a=e.accelerationIncludingGravity;
+  if(!r||!r.on||r.src!=="phone"||!a||a.x==null)return;
+  var now=Date.now(),m=Math.sqrt(a.x*a.x+a.y*a.y+a.z*a.z),sec=Math.floor((now-r.t0)/1000),k=r.lt?Math.exp(-(now-r.lt)/800):0;
+  r.lt=now;r.g=r.g==null?m:r.g*k+m*(1-k);
+  var d=m-r.g;
+  if(sec!==r.cs){closeSec(r);r.cs=sec}
+  r.ss+=d*d;r.sn++;
+  if(d>1.5){if(!r.up&&now-r.ls>280){r.steps++;r.ls=now}r.up=true}else if(d<0.5)r.up=false;
+}
+function onPos(p){
+  var r=rec,c=p.coords;
+  if(!r||!r.on||!r.gps||c.accuracy>50)return;
+  if(!r.anchor){r.anchor=c;r.fix=1;return}
+  r.fix++;
+  var d=hav(r.anchor.latitude,r.anchor.longitude,c.latitude,c.longitude);
+  if(d>=10){r.dist+=d;r.anchor=c}
+}
+function onGeoErr(e){if(rec&&rec.gps&&e&&e.code===1)cancelRec("Location access is blocked, so the session was discarded. Allow location for outdoor walking or running, or tick the indoors option.")}
+function stopSensors(r){
+  if(r.tm){clearInterval(r.tm);r.tm=null}
+  window.removeEventListener("devicemotion",onMotion);
+  if(r.geo!=null&&navigator.geolocation){try{navigator.geolocation.clearWatch(r.geo)}catch(e){}}
+  if(r.wl){try{r.wl.release()}catch(e){}}
+  r.on=false}
+function cancelRec(msg){if(!rec)return;var r=rec;rec=null;stopSensors(r);showSetup();if(msg)$("#logErr").textContent=msg}
+
+function checkRec(r,el){
+  var no=function(w){return{ok:false,why:w}},mins=el/60000,secs=Math.floor(el/1000),n=r.name,walk=n==="Walking"||n==="Running";
+  if(el<60000)return no("A session must last at least 1 minute.");
+  if(el>=14400000)return no("Sessions longer than 4 hours are not saved. Stop the session when you finish.");
+  if(r.src==="watch"){
+    var have=Object.keys(r.hrb).length,tot=Math.ceil(el/5000);
+    if(r.n<5||have/tot<0.6)return no("We did not get enough heart-rate readings. Wear the watch and keep it connected during the session.");
+    if(r.bad>0.2*(r.n+r.bad))return no("Too many heart-rate readings were not realistic.");
+    if(Object.keys(r.vals).length<4)return no("The heart rate stayed almost flat, which a real wrist sensor does not do.");
+    var avg=r.sum/r.n;
+    if(avg<(MINHR[n]||75))return no("Your average heart rate was "+Math.round(avg)+" bpm, which is too low to count as "+n+".");
+    return{ok:true}}
+  if(r.gps){
+    if(r.fix<5)return no("There was not enough GPS signal. Try again outdoors with a clear view of the sky.");
+    var v=r.dist/(el/1000)*3.6,lim=n==="Running"?[5,25]:[1.5,9];
+    if(v<lim[0])return no("Your phone covered only "+(r.dist/1000).toFixed(2)+" km (about "+v.toFixed(1)+" km/h), which is too slow for "+n+".");
+    if(v>lim[1])return no("Your speed was about "+v.toFixed(1)+" km/h, which is too fast for "+n+" and looks like a vehicle.")}
+  if(walk){
+    var cad=r.steps/mins;
+    if(cad<(n==="Running"?90:50))return no("Only "+Math.round(cad)+" steps a minute were detected. Carry the phone on you while you "+(n==="Running"?"run":"walk")+".");
+    if(cad>(n==="Running"?200:140))return no("The motion pattern looks like shaking rather than "+(n==="Running"?"running":"walking")+".")}
+  else if(Object.keys(r.acts).length/Math.max(1,secs)<(n==="Yoga"?0.25:0.5))return no("Not enough movement was detected. Keep the phone on you while you exercise.");
+  return{ok:true}}
+
+function finishRec(){
+  var r=rec;if(!r)return;
+  var end=Date.now(),el=end-r.t0,er=$("#logErr"),box=$("#logMsg");
+  rec=null;if(r.src==="phone")closeSec(r);
+  stopSensors(r);showSetup();
+  var v=checkRec(r,el);
+  if(!v.ok){er.textContent="Session not saved. "+v.why;box.style.display="none";return}
+  var m=Math.max(1,Math.round(el/60000));
+  if(GL().some(function(x){return x.t0<end&&x.e>r.t0})){er.textContent="Session not saved. It overlaps another recorded session.";box.style.display="none";return}
+  var l={a:r.name,m:m,p:m*2,d:day(new Date(r.t0)),v:1,src:r.src,t0:r.t0,e:end};
+  if(r.src==="watch"){l.hr=Math.round(r.sum/r.n);l.w=S.watch?S.watch.name:"watch"}
+  else{l.dist=Math.round(r.dist);l.steps=r.steps}
+  l.sig=sign(l);S.log.unshift(l);save();
+  er.textContent="";
+  var win=m>=30,how=r.src==="watch"?"verified by your "+esc(l.w)+" ("+l.hr+" bpm average)":"verified by your phone's sensors"+(r.gps?" and GPS ("+(r.dist/1000).toFixed(2)+" km)":" ("+r.steps+" steps)");
+  box.className="msg"+(win?" win":"");box.style.display="block";
+  box.innerHTML='<strong>'+(win?"Great work! Daily Fitness Badge earned.":"Nice start!")+'</strong>'+esc(S.plan.name)+' completed '+esc(l.a)+' for '+m+' min, '+how+'. Points earned: '+l.p+'. About '+kcal(l)+' kcal burned.<br>'+
+   (win?"Your activity is added to the college leaderboard.":"Complete 30 minutes to earn the Daily Fitness Badge.")+' Keep moving and maintain your fitness streak! <a href="#progress">See your progress</a>';
+}
+$("#recStart").onclick=startRec;
+$("#recStop").onclick=finishRec;
+$("#recCancel").onclick=function(){cancelRec()};
+window.addEventListener("beforeunload",function(e){if(rec&&rec.on){e.preventDefault();e.returnValue=""}});
+
+/* ---------- fitness watch: add a watch and connect it over Bluetooth for live heart rate ---------- */
+var ble={dev:null,chr:null,on:false,last:0};
+function setBle(msg,bad){var e=$("#bleSt");if(!e)return;e.textContent=msg;e.style.color=bad?"var(--err)":""}
+function fmtT(ms){var t=Math.max(0,Math.round(ms/1000)),m=Math.floor(t/60),s=t%60;return m+":"+(s<10?"0":"")+s}
+function updateBleUI(){
+  if(!S.watch||!$("#bleBtn"))return;
+  $("#bleBtn").hidden=ble.on;$("#bleStop").hidden=!ble.on;$("#bleLive").hidden=!ble.on;
+  $("#bpm").textContent=ble.last||"--";
+  $("#bleLive .dot").style.display=ble.on?"inline-block":"none";
+}
+function bleStop(){
+  if(ble.chr){try{ble.chr.removeEventListener("characteristicvaluechanged",onHr)}catch(e){}ble.chr=null}
+  if(ble.dev){try{ble.dev.removeEventListener("gattserverdisconnected",onDrop);if(ble.dev.gatt&&ble.dev.gatt.connected)ble.dev.gatt.disconnect()}catch(e){}ble.dev=null}
+  ble.on=false;ble.last=0;
+  if(rec&&rec.src==="watch")finishRec();
+  updateBleUI();
+}
+function onDrop(){
+  ble.on=false;ble.chr=null;ble.last=0;
+  setBle("Your watch disconnected.",true);updateBleUI();
+  if(rec&&rec.src==="watch")finishRec();
+}
+function onHr(ev){
+  var dv=ev.target.value,v=(dv.getUint8(0)&1)?dv.getUint16(1,true):dv.getUint8(1),r=rec;
+  ble.last=v;
+  if(r&&r.on&&r.src==="watch"){
+    if(v<40||v>220)r.bad++;
+    else{r.n++;r.sum+=v;r.vals[v]=1;r.hrb[Math.floor((Date.now()-r.t0)/5000)]=1;r.last=v}
+  }
+  updateBleUI();
+}
+function bleConnect(){
+  if(!(navigator.bluetooth&&window.isSecureContext)){
+    setBle("Bluetooth is not available in this browser. Use Chrome on Android or desktop over https, or record with your phone sensors instead.",true);return}
+  setBle("Choose your watch in the pop-up window…");
+  navigator.bluetooth.requestDevice({filters:[{services:["heart_rate"]}]}).then(function(d){
+    bleStop();ble.dev=d;d.addEventListener("gattserverdisconnected",onDrop);
+    setBle("Connecting to "+(d.name||"your watch")+"…");
+    return d.gatt.connect();
+  }).then(function(srv){return srv.getPrimaryService("heart_rate")})
+  .then(function(svc){return svc.getCharacteristic("heart_rate_measurement")})
+  .then(function(c){ble.chr=c;c.addEventListener("characteristicvaluechanged",onHr);return c.startNotifications()})
+  .then(function(){
+    ble.on=true;ble.last=0;
+    setBle("Connected to "+((ble.dev&&ble.dev.name)||"your watch")+". Choose Smartwatch under Track with, then press Start session.");updateBleUI();
+  }).catch(function(e){
+    bleStop();
+    setBle(e&&e.name==="NotFoundError"?"No watch was selected. Make sure heart-rate broadcast is switched on in your watch settings, then try again.":"Could not connect: "+((e&&e.message)||"unknown error"),true);
+  });
+}
+function renderWatch(){
+  var c=$("#watchCard");if(!c)return;
+  if(!S.watch){
+    c.innerHTML='<h3><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg>Fitness watch</h3><p class="hint" style="margin:6px 0 16px">Add your watch to record verified sessions from its heart-rate sensor.</p>'+
+      '<label for="wnm">Watch name</label><input id="wnm" maxlength="40" autocomplete="off" placeholder="e.g. Mi Band 8, Galaxy Watch">'+
+      '<div class="wbtn"><button class="btn" id="wAdd" type="button">Add watch</button></div><div class="err" id="wErr" role="alert"></div>';
+    var add=function(){
+      var n=$("#wnm").value.replace(/\s+/g," ").trim();
+      if(!n){$("#wErr").textContent="Enter a name for your watch.";$("#wnm").focus();return}
+      S.watch={name:n};save();renderWatch();
+    };
+    $("#wAdd").onclick=add;
+    $("#wnm").onkeydown=function(e){if(e.key==="Enter"){e.preventDefault();add()}};
+    return;
+  }
+  c.innerHTML='<h3><svg class="ic" aria-hidden="true"><use href="#i-watch"/></svg>Fitness watch</h3><div class="wdev"><b>'+esc(S.watch.name)+'</b><span class="pill">Added</span></div>'+
+    '<p class="hint" id="bleSt" role="status" aria-live="polite">Connect over Bluetooth, then choose Smartwatch under Track with.</p>'+
+    '<div class="wlive" id="bleLive" hidden><span class="dot" aria-hidden="true"></span><span class="big" id="bpm">--</span><span>bpm</span></div>'+
+    '<div class="wbtn"><button class="btn" id="bleBtn" type="button">Connect watch</button><button class="btn ghost" id="bleStop" type="button" hidden>Disconnect</button><button class="btn ghost" id="wRemove" type="button">Remove watch</button></div>'+
+    '<p class="hint" style="margin-top:16px">Your watch needs heart-rate broadcast switched on in its settings, and you need Chrome on Android or desktop. No watch? Record with your phone sensors instead.</p>';
+  $("#bleBtn").onclick=bleConnect;
+  $("#bleStop").onclick=function(){bleStop();setBle("Disconnected.")};
+  $("#wRemove").onclick=function(){bleStop();S.watch=null;save();renderWatch()};
+  updateBleUI();
+  if(ble.on)setBle("Connected to "+((ble.dev&&ble.dev.name)||"your watch")+". Choose Smartwatch under Track with, then press Start session.");
+}
+
+function streak(){var d0={};GL().forEach(function(l){d0[l.d]=1});var d=new Date(),n=0;if(!d0[day(d)])d.setDate(d.getDate()-1);while(d0[day(d)]){n++;d.setDate(d.getDate()-1)}return n}
+function totals(){var t=0,sc=0,b=0,k=0;GL().forEach(function(l){t+=l.p;k+=kcal(l);if(l.m>=30){sc+=l.p;b++}});return{pts:t,score:sc,badges:b,kcal:k}}
+
+function evTxt(l){return l.src==="watch"?(l.hr?l.hr+" bpm · watch":"watch"):(l.dist>=100?(l.dist/1000).toFixed(2)+" km · phone":(l.steps||0)+" steps · phone")}
+function renderProgress(){
+  var T=totals(),st=streak();
+  $("#tPts").textContent=T.pts;$("#tBdg").textContent=T.badges;$("#tStk").textContent=st;$("#tKcal").textContent=T.kcal;
+  var days=[],i;for(i=6;i>=0;i--){var d=new Date();d.setDate(d.getDate()-i);days.push(d)}
+  var mins=days.map(function(d){var k=day(d),n=0;GL().forEach(function(l){if(l.d===k)n+=l.m});return n}),mx=Math.max.apply(null,mins.concat([30]));
+  $("#wk").innerHTML=days.map(function(d,i){return '<div><b>'+mins[i]+'</b><i style="height:'+Math.round(mins[i]/mx*120)+'px"></i>'+d.toLocaleDateString("en-IN",{weekday:"short"})+'</div>'}).join("");
+  var G=GL(),skip=S.log.length-G.length;
+  $("#hist").innerHTML=(G.length?'<table><tr><th>Date</th><th>Activity</th><th>Min</th><th>kcal</th></tr>'+G.slice(0,6).map(function(l){return '<tr><td>'+l.d+'</td><td>'+esc(l.a)+' <span class="hint">'+evTxt(l)+'</span></td><td>'+l.m+'</td><td>'+kcal(l)+'</td></tr>'}).join("")+'</table>':'<div class="empty">No verified activity yet. <a href="#log">Record your first session.</a></div>')+(skip>0?'<p class="hint" style="margin-top:10px">'+skip+(skip===1?' earlier entry is':' earlier entries are')+' not counted because no phone or watch verified '+(skip===1?'it':'them')+'.</p>':'');
+  var goal=Math.round(S.plan.w*35/50)*50,A=[
+   ["First step","Record your first activity",GL().length>0],
+   ["Daily Fitness Badge","Complete a 30-minute session",T.badges>0],
+   ["Three-day streak","Be active 3 days in a row",st>=3],
+   ["Seven-day streak","Be active 7 days in a row",st>=7],
+   ["500 points club","Earn 500 points",T.pts>=500],
+   ["All-rounder","Try 3 different activities",new Set(GL().map(function(l){return l.a})).size>=3],
+   ["Hydrated","Reach your water goal today",S.water.d===day(new Date())&&S.water.ml>=goal]];
+  $("#ach").innerHTML=A.map(function(a){return '<div class="'+(a[2]?"on":"")+'"><b>'+a[0]+'</b><span>'+a[1]+(a[2]?" · unlocked":"")+'</span></div>'}).join("");
+}
+$("#wipe").addEventListener("click",function(){S.log=[];S.water={d:"",ml:0};save();$("#wipeMsg").textContent="Activity history cleared.";renderProgress()});
+
+function renderBoard(){
+  var T=totals(),rows=SEED.map(function(s){return{n:s[0],s:s[1]}});
+  rows.push({n:S.plan.name+" (you)",s:T.score,me:true});
+  rows.sort(function(a,b){return b.s-a.s});
+  var max=Math.max.apply(null,rows.map(function(r){return r.s}))||1;
+  $("#lanes").innerHTML=rows.map(function(r,i){return '<li'+(r.me?' class="me"':'')+'><span class="rk">'+(i+1)+'</span><span class="nm" title="'+esc(r.n)+'">'+esc(r.n)+'</span><span class="bar"><b style="width:'+Math.max(3,Math.round(r.s/max*92))+'%"></b></span><span class="pt">'+r.s+'</span></li>'}).join("");
+}
+load();route();
+})();
+</script>
+</body>
+</html>
